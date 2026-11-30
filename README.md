@@ -78,6 +78,12 @@ kingshotdata.com / kingshot.net 의 Advanced Truegold Research 92개 연구(1,01
 영주 장비 강화표(58레벨: 비단·금사·설계 스케치)와 영주 보석 강화표(22레벨: 보석 매뉴얼·보석 도면)를 내장.
 부위별(6부위) / 보석별(6부위 × 3개) 현재 → 목표 레벨을 넣으면 필요 재료 합계와 보유 대비 부족분을 계산. 데이터·로직은 `src/Gear.jsx`.
 
+## 8. 펫 성장 계산기 (`#pet` 탭)
+
+등급별(하양·초록·파랑·보라·노랑) 펫 사료 / 성장 교본 / 영양제 / 진급 메달 비용표를 내장.
+등급·현재 → 목표 레벨·마리 수를 넣으면 필요 재료 합계와 보유 대비 부족분을 계산 (기본: 50→60 = 50 돌파 + 51~60 사료).
+데이터·로직은 `src/Pet.jsx`.
+
 ## 8. 사용법
 
 - 공개 링크: 누구나 계산기 사용
@@ -104,6 +110,7 @@ src/Calculator.jsx    계산 로직·화면
 src/Admin.jsx         관리자 로그인·기준표 편집
 src/Refine.jsx        정련순금 제련 계산기 (확률표·최적 배분)
 src/Gear.jsx          영주 장비·보석 강화 재료 계산기
+src/Pet.jsx           펫 레벨업·돌파 재료 계산기 (등급별)
 src/Research.jsx      연구 계산기 화면 (dataset prop으로 일반/진급 공용)
 src/research/data.js  순금 진급 연구 92개 정의 + 레벨별 비용 함수 (ADVANCED 데이터셋)
 src/research/basicData.js 일반 순금 연구 30개 정의 + 레벨별 비용표 (BASIC 데이터셋)

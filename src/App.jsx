@@ -6,11 +6,12 @@ import Admin from "./Admin.jsx";
 import Research from "./Research.jsx";
 import Refine from "./Refine.jsx";
 import Gear from "./Gear.jsx";
+import Pet from "./Pet.jsx";
 import { ADVANCED } from "./research/data.js";
 import { BASIC } from "./research/basicData.js";
 import { C, font, btn, THEME_CSS, useTheme } from "./ui.jsx";
 
-const routeOf = () => { const h=window.location.hash; return h==="#admin"?"admin":h==="#research"?"research":h==="#basic"?"basic":h==="#refine"?"refine":h==="#gear"?"gear":"build"; };
+const routeOf = () => { const h=window.location.hash; return h==="#admin"?"admin":h==="#research"?"research":h==="#basic"?"basic":h==="#refine"?"refine":h==="#gear"?"gear":h==="#pet"?"pet":"build"; };
 
 export default function App() {
   const [costs,setCosts] = useState(null);
@@ -59,6 +60,7 @@ export default function App() {
             {tabBtn("research","순금 진급 연구")}
             {tabBtn("refine","정련순금 제련")}
             {tabBtn("gear","영주 장비·보석")}
+            {tabBtn("pet","펫 성장")}
             {tabBtn("admin","관리자")}
             <button style={{...btn,padding:"4px 8px"}} onClick={toggleTheme} title={theme==="dark"?"밝은 화면으로":"어두운 화면으로"} aria-label="테마 전환">
               {theme==="dark"?"☀ 밝게":"☾ 어둡게"}
@@ -70,6 +72,7 @@ export default function App() {
           : route==="basic" ? <Research key="basic" dataset={BASIC}/>
           : route==="refine" ? <Refine/>
           : route==="gear" ? <Gear/>
+          : route==="pet" ? <Pet/>
           : !costs ? <div style={{color:C.dim}}>기준표를 불러오는 중…</div>
           : route==="admin" ? <Admin costs={costs} boxes={boxes} onClose={()=>go("build")}
                       onSaved={(c,b)=>{setCosts(c);setBoxes(b);setSource("Supabase 기준표 (방금 저장)");}}/>
