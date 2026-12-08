@@ -18,8 +18,16 @@ insert into public.tg8_costs (id,sort_order,building,stage,gold,refined_gold,foo
   (76,69,'병원','TG8→TG9',252,36,180,180,36,9,2620),
   (77,70,'병원','TG9→TG10',315,84,210,210,42,10.5,4032),
   (78,79,'전쟁아카데미','TG8→TG9',567,79,360,360,70,18,3744),
-  (79,80,'전쟁아카데미','TG9→TG10',706,187,420,420,80,36,5760)
+  (79,80,'전쟁아카데미','TG9→TG10',706,187,420,420,80,21,5760)
 on conflict (building, stage) do nothing;
+
+-- 이미 이 파일을 실행했다면 전쟁아카데미 철광 값을 바로잡음 (36 → 21, WOS 전쟁아카데미 총합 기준)
+update public.tg8_costs set iron = 21 where building='전쟁아카데미' and stage='TG9→TG10';
+
+-- 병원 기존 값 보정 (kingshotguide.org · WOS 두 곳 일치)
+update public.tg8_costs set refined_gold = 12 where building='병원' and stage='TG5→TG6';
+update public.tg8_costs set refined_gold = 18 where building='병원' and stage='TG6→TG7';
+update public.tg8_costs set minutes_per_upgrade = 4032 where building='병원' and stage='TG7→TG8';
 
 -- 건물별로 구간이 순서대로(Lv30→TG1 … TG9→TG10) 보이도록 정렬값 재설정
 update public.tg8_costs set sort_order =
