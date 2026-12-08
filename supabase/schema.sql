@@ -61,6 +61,7 @@ insert into public.tg8_costs (id,sort_order,building,stage,gold,refined_gold,foo
   (23,23,'전쟁아카데미','TG6→TG7',486,37,270,270,50,13.5,5184),
   (24,24,'전쟁아카데미','TG7→TG8',486,54,330,330,65,16.5,5760)
 on conflict (id) do nothing;
+-- 추가 구간: Lv30→TG1~TG4→TG5는 add_tg1-5.sql, TG8→TG9·TG9→TG10은 add_tg9-10.sql 을 이어서 실행하세요.
 
 insert into public.tg8_box_values (resource,sort_order,lv1,lv2,lv3) values
   ('식량',1,0.01,0.1,1),

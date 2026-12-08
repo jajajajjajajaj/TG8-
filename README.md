@@ -25,6 +25,9 @@
 
 > Authentication → Providers → Email 에서 "Confirm email"이 켜져 있어도, Add user 시 Auto Confirm을 체크했으면 바로 로그인됩니다.
 
+6. 구간 추가: `add_tg1-5.sql`(Lv30→TG1~TG4→TG5), `add_tg9-10.sql`(TG8→TG9·TG9→TG10)을 SQL Editor에서 실행
+   - 이미 운영 중인 DB에도 그대로 실행하면 됩니다 (있는 행은 건너뜀)
+
 ## 2. GitHub에 올리기
 
 ```bash
